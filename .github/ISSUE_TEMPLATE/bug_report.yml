@@ -1,0 +1,52 @@
+name: Bug / Compatibility Report
+description: Report a crash, rendering defect, or GPU compatibility result (NO game files or gameplay videos)
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Rule #1 (`CONTRIBUTING.md`):** Never attach game files, saves, shader dumps, or gameplay videos. Strip personal Windows usernames/paths from logs before uploading.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Execution Mode
+      options:
+        - victory run (default Fidelity preset: Series X, 4K, RT builder ON)
+        - scripts/launch.ps1 / custom VICTORY_* ablation
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit SHA
+      placeholder: "e.g. git rev-parse --short HEAD"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware & Driver
+      placeholder: "e.g. RTX 4070 12 GB (Driver 572.xx), Ryzen 7 7800X3D, 32 GB RAM, Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: What Happened
+      description: Describe the fault, crash (`crashes.log`), or rendering defect, plus measured FPS / `draws/frame` if reporting performance.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Log Output (`logs/session-*.log` / `crashes.log`)
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Policy Check
+      options:
+        - label: I confirm this report contains NO copyrighted game files, shader dumps, saves, or uncropped gameplay media.
+          required: true
